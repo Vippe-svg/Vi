@@ -27,26 +27,33 @@
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 24px 18px;
+      padding: 18px 16px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
     }
 
     .header-inner {
-      max-width: 1180px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header-logos {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
     }
 
     .logo-box {
-      width: 72px;
-      height: 72px;
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
       background: #fff;
-      padding: 4px;
+      padding: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -61,44 +68,81 @@
       border-radius: 50%;
     }
 
-    .header-title { text-align: center; flex: 1 1 260px; }
-    .header-title h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 4px; }
-    .header-title p { font-size: 0.96rem; opacity: 0.95; }
-
-    .layout {
-      max-width: 1180px;
-      margin: 22px auto 0;
-      padding: 0 14px;
-      display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 20px;
-      align-items: start;
+    .header-title {
+      text-align: center;
+      flex: 1;
+      min-width: 0;
     }
 
-    /* الخانة الجانبية */
-    .sidebar {
+    .header-title h1 { font-size: 1.55rem; font-weight: 700; margin-bottom: 2px; }
+    .header-title p { font-size: 0.9rem; opacity: 0.95; }
+
+    .menu-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.16s ease;
+    }
+
+    .menu-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .menu-btn svg { width: 22px; height: 22px; fill: currentColor; }
+
+    /* القائمة الجانبية المنسدلة (ثلاث نقاط) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      justify-content: flex-start;
+      z-index: 1000;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: 300px;
+      max-width: 86vw;
+      height: 100%;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      position: sticky;
-      top: 16px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      padding: 20px 18px;
+      box-shadow: 8px 0 28px rgba(15, 23, 42, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .sidebar h2 {
-      font-size: 1.05rem;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
-      color: var(--primary-dark);
+    }
+
+    .drawer-head h2 { font-size: 1.12rem; color: var(--primary-dark); }
+
+    .drawer-close {
+      background: none;
+      border: none;
+      font-size: 1.7rem;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
     }
 
     .tg-card {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 12px;
+      padding: 13px;
       border-radius: 12px;
       background: #f0f9ff;
       border: 1px solid #bae6fd;
@@ -113,8 +157,8 @@
     }
 
     .tg-icon {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: var(--tg);
       display: flex;
@@ -127,25 +171,9 @@
 
     .tg-meta { display: flex; flex-direction: column; }
     .tg-label { font-size: 0.78rem; color: var(--muted); }
-    .tg-handle { font-size: 0.92rem; font-weight: 700; color: var(--tg); direction: ltr; text-align: right; }
+    .tg-handle { font-size: 0.95rem; font-weight: 700; color: var(--tg); direction: ltr; text-align: right; }
 
-    .sidebar-logos {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .sidebar-logos img {
-      width: 54px;
-      height: 54px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: #fff;
-    }
+    .container { max-width: 1120px; margin: 22px auto 0; padding: 0 14px; }
 
     .toolbar {
       display: flex;
@@ -288,10 +316,10 @@
       display: none;
     }
 
-    @media (max-width: 860px) {
-      .layout { grid-template-columns: 1fr; }
-      .sidebar { position: static; }
-      .header-inner { justify-content: center; }
+    @media (max-width: 640px) {
+      .logo-box { width: 52px; height: 52px; }
+      .header-title h1 { font-size: 1.22rem; }
+      .header-title p { font-size: 0.78rem; }
     }
   </style>
 </head>
@@ -299,24 +327,41 @@
 
   <header>
     <div class="header-inner">
-      <div class="logo-box" title="جامعة الجلفة">
-        <img src="images.png" alt="شعار جامعة الجلفة" onerror="this.parentElement.style.display='none'" />
-      </div>
+      <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="القائمة الجانبية" title="تواصل معنا">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="5" r="2" />
+          <circle cx="12" cy="12" r="2" />
+          <circle cx="12" cy="19" r="2" />
+        </svg>
+      </button>
 
-      <div class="header-title">
-        <h1>منصة المحاضرات الدراسية</h1>
-        <p>تخصص إدارة أعمال — ثالثة ليسانس | جامعة الجلفة</p>
-      </div>
+      <div class="header-logos">
+        <!-- في RTL العنصر الأول يظهر على اليمين (شعار الجامعة) -->
+        <div class="logo-box" title="جامعة الجلفة">
+          <img src="images.png" alt="شعار جامعة الجلفة" onerror="this.parentElement.style.display='none'" />
+        </div>
 
-      <div class="logo-box" title="كلية العلوم الاقتصادية والتجارية وعلوم التسيير">
-        <img src="images.jpeg" alt="شعار الكلية" onerror="this.parentElement.style.display='none'" />
+        <div class="header-title">
+          <h1>منصة المحاضرات الدراسية</h1>
+          <p>تخصص إدارة أعمال — ثالثة ليسانس | جامعة الجلفة</p>
+        </div>
+
+        <!-- في RTL العنصر الأخير يظهر على اليسار (شعار الكلية) -->
+        <div class="logo-box" title="كلية العلوم الاقتصادية والتجارية وعلوم التسيير">
+          <img src="images.jpeg" alt="شعار الكلية" onerror="this.parentElement.style.display='none'" />
+        </div>
       </div>
     </div>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <h2>تواصل معنا</h2>
+  <!-- نافذة جانبية منبثقة (ثلاث نقاط) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-label="تواصل معنا">
+      <div class="drawer-head">
+        <h2>تواصل معنا</h2>
+        <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="إغلاق">&times;</button>
+      </div>
+
       <a class="tg-card" href="https://t.me/Bakria_idris" target="_blank" rel="noopener noreferrer">
         <span class="tg-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24">
@@ -328,24 +373,19 @@
           <span class="tg-handle">@bakria_idris</span>
         </span>
       </a>
-
-      <div class="sidebar-logos">
-        <img src="images.png" alt="جامعة الجلفة" onerror="this.style.display='none'" />
-        <img src="images.jpeg" alt="كلية العلوم الاقتصادية" onerror="this.style.display='none'" />
-      </div>
     </aside>
-
-    <main>
-      <div class="error-box" id="errorBox"></div>
-
-      <div class="toolbar">
-        <input type="text" id="searchInput" placeholder="ابحث عن مقياس أو أستاذ..." />
-        <button type="button" class="btn-outline" id="copyTemplateBtn">نسخ قالب إضافة محاضرة</button>
-      </div>
-
-      <section class="grid" id="grid"></section>
-    </main>
   </div>
+
+  <main class="container">
+    <div class="error-box" id="errorBox"></div>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="ابحث عن مقياس أو أستاذ..." />
+      <button type="button" class="btn-outline" id="copyTemplateBtn">نسخ قالب إضافة محاضرة</button>
+    </div>
+
+    <section class="grid" id="grid"></section>
+  </main>
 
   <div class="modal-bg" id="modalBg">
     <div class="modal">
@@ -437,6 +477,21 @@
     const modalBody = document.getElementById("modalBody");
     const errorBox = document.getElementById("errorBox");
     const copyTemplateBtn = document.getElementById("copyTemplateBtn");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+    function openDrawer() {
+      drawerBackdrop.classList.add("open");
+      drawerBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDrawer() {
+      drawerBackdrop.classList.remove("open");
+      drawerBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", e => { if (e.target === drawerBackdrop) closeDrawer(); });
 
     function safeUrl(url) {
       if (typeof url !== "string") return "";
