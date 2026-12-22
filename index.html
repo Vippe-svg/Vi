@@ -451,7 +451,8 @@
         lectures: [
           { title: "المحاضرة 1", url: "https://docs.google.com/document/d/1CEt3T4Fpt99_pHP-iPaXt1hc-izfLnv8/edit?usp=drivesdk&ouid=105716664713031210928&rtpof=true&sd=true" },
           { title: "المحاضرة 2", url: "https://drive.google.com/file/d/178WbhQe00wzpuuLTalCMS7APs8Na9yEG/view?usp=drivesdk" },
-          { title: "المحاضرة 3: الانتقال من الميزانية المحاسبية إلى الميزانية الوظيفية (فيديو)", url: "https://youtube.com/playlist?list=PLoiIG3Ww-HmEwj4W4_7lGSy9e4DTbn3pO&si=sb3zObnVj2pVHb1D" }
+          { title: "المحاضرة 3: الانتقال من الميزانية المحاسبية إلى الميزانية الوظيفية (فيديو)", url: "https://youtube.com/playlist?list=PLoiIG3Ww-HmEwj4W4_7lGSy9e4DTbn3pO&si=sb3zObnVj2pVHb1D" },
+          { title: "تمارين", url: "https://drive.google.com/file/d/1-kU4q9qq-aR-qxSoSk-qtHsXUr2HAgAu/view?usp=drivesdk" }
         ]
       },
       {
@@ -551,7 +552,7 @@
             <span>${lec.title || "محاضرة"}</span>
             ${
               url
-                ? `<a class="lec-link" href="${url}" target="_blank" rel="noopener noreferrer">${isVideo ? "مشاهدة الفيديو" : "فتح المحاضرة"}</a>`
+                ? `<a class="lec-link" href="${url}" target="_blank" rel="noopener noreferrer">${isVideo ? "مشاهدة الفيديو" : "فتح الملف"}</a>`
                 : `<span style="color:#64748b;font-size:0.85rem;">أضف رابطاً</span>`
             }
           `;
