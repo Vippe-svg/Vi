@@ -17,6 +17,7 @@
       --muted: #64748b;
       --border: #e2e8f0;
       --accent: #eff6ff;
+      --tg: #0088cc;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
@@ -26,15 +27,125 @@
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 30px 18px;
-      text-align: center;
+      padding: 24px 18px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
     }
 
-    header h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 4px; }
-    header p { font-size: 0.98rem; opacity: 0.95; }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
-    .container { max-width: 1080px; margin: 22px auto 0; padding: 0 14px; }
+    .logo-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .header-title { text-align: center; flex: 1 1 260px; }
+    .header-title h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 4px; }
+    .header-title p { font-size: 0.96rem; opacity: 0.95; }
+
+    .layout {
+      max-width: 1180px;
+      margin: 22px auto 0;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* الخانة الجانبية */
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      position: sticky;
+      top: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .sidebar h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--primary-dark);
+    }
+
+    .tg-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .tg-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 136, 204, 0.15);
+    }
+
+    .tg-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--tg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tg-icon svg { width: 22px; height: 22px; fill: #fff; }
+
+    .tg-meta { display: flex; flex-direction: column; }
+    .tg-label { font-size: 0.78rem; color: var(--muted); }
+    .tg-handle { font-size: 0.92rem; font-weight: 700; color: var(--tg); direction: ltr; text-align: right; }
+
+    .sidebar-logos {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .sidebar-logos img {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
 
     .toolbar {
       display: flex;
@@ -176,25 +287,65 @@
       margin-bottom: 16px;
       display: none;
     }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .header-inner { justify-content: center; }
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>منصة المحاضرات الدراسية</h1>
-    <p>تخصص إدارة أعمال — ثالثة ليسانس</p>
+    <div class="header-inner">
+      <div class="logo-box" title="جامعة الجلفة">
+        <img src="1000001147.png" alt="شعار جامعة الجلفة" onerror="this.parentElement.style.display='none'" />
+      </div>
+
+      <div class="header-title">
+        <h1>منصة المحاضرات الدراسية</h1>
+        <p>تخصص إدارة أعمال — ثالثة ليسانس | جامعة الجلفة</p>
+      </div>
+
+      <div class="logo-box" title="كلية العلوم الاقتصادية والتجارية وعلوم التسيير">
+        <img src="1000001148.jpg" alt="شعار الكلية" onerror="this.parentElement.style.display='none'" />
+      </div>
+    </div>
   </header>
 
-  <main class="container">
-    <div class="error-box" id="errorBox"></div>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>تواصل معنا</h2>
+      <a class="tg-card" href="https://t.me/Bakria_idris" target="_blank" rel="noopener noreferrer">
+        <span class="tg-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M9.993 15.674 9.7 19.78c.418 0 .599-.18.815-.396l1.957-1.87 4.055 2.97c.744.41 1.267.194 1.466-.685l2.657-12.456h.001c.236-1.1-.398-1.53-1.126-1.26L3.87 10.11c-1.066.414-1.05 1.008-.181 1.275l3.99 1.245 9.266-5.84c.436-.289.833-.129.507.16" />
+          </svg>
+        </span>
+        <span class="tg-meta">
+          <span class="tg-label">تيليغرام</span>
+          <span class="tg-handle">@bakria_idris</span>
+        </span>
+      </a>
 
-    <div class="toolbar">
-      <input type="text" id="searchInput" placeholder="ابحث عن مقياس أو أستاذ..." />
-      <button type="button" class="btn-outline" id="copyTemplateBtn">نسخ قالب إضافة محاضرة</button>
-    </div>
+      <div class="sidebar-logos">
+        <img src="1000001147.png" alt="جامعة الجلفة" onerror="this.style.display='none'" />
+        <img src="1000001148.jpg" alt="كلية العلوم الاقتصادية" onerror="this.style.display='none'" />
+      </div>
+    </aside>
 
-    <section class="grid" id="grid"></section>
-  </main>
+    <main>
+      <div class="error-box" id="errorBox"></div>
+
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="ابحث عن مقياس أو أستاذ..." />
+        <button type="button" class="btn-outline" id="copyTemplateBtn">نسخ قالب إضافة محاضرة</button>
+      </div>
+
+      <section class="grid" id="grid"></section>
+    </main>
+  </div>
 
   <div class="modal-bg" id="modalBg">
     <div class="modal">
