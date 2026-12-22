@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة المحاضرات الدراسية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      padding: 32px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .search-box {
+      margin-bottom: 24px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+      border-color: var(--primary);
+    }
+
+    .card-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* النافذة المنبثقة (Modal) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: white;
+      width: 100%;
+      max-width: 550px;
+      max-height: 85vh;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted);
+      line-height: 1;
+    }
+
+    .close-btn:hover {
+      color: #ef4444;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .lecture-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .lecture-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .lecture-btn {
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .lecture-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>منصة المحاضرات الدراسية</h1>
+    <p>جميع المقاييس ومحاضرات الـ PDF في مكان واحد</p>
+  </header>
+
+  <div class="container">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث عن مقياس..." oninput="renderModules()" />
+    </div>
+
+    <div class="grid" id="modulesGrid"></div>
+  </div>
+
+  <!-- نافذة عرض المحاضرات -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOverlay(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">اسم المقياس</h3>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // ====================================================
+    // هنا فقط تعدّل أسماء المقاييس وروابط Google Drive
+    // ====================================================
+    const modules = [
+      {
+        name: "المقياس الأول",
+        desc: "وصف مختصر أو اسم الأستاذ",
+        lectures: [
+          { title: "المحاضرة 01: مدخل عام", url: "https://drive.google.com/..." },
+          { title: "المحاضرة 02: مفاهيم أساسية", url: "https://drive.google.com/..." }
+        ]
+      },
+      {
+        name: "المقياس الثاني",
+        desc: "وصف مختصر أو اسم الأستاذ",
+        lectures: [
+          { title: "المحاضرة 01", url: "https://drive.google.com/..." }
+        ]
+      },
+      {
+        name: "المقياس الثالث",
+        desc: "وصف مختصر أو اسم الأستاذ",
+        lectures: []
+      },
+      {
+        name: "المقياس الرابع",
+        desc: "وصف مختصر أو اسم الأستاذ",
+        lectures: []
+      },
+      {
+        name: "المقياس الخامس",
+        desc: "وصف مختصر أو اسم الأستاذ",
+        lectures: []
+      },
+      {
+        name: "المقياس السادس",
+        desc: "وصف مختصر أو اسم الأستاذ",
+        lectures: []
+      },
+      {
+        name: "المقياس السابع",
+        desc: "وصف مختصر أو اسم الأستاذ",
+        lectures: []
+      },
+      {
+        name: "المقياس الثامن",
+        desc: "وصف مختصر أو اسم الأستاذ",
+        lectures: []
+      },
+      {
+        name: "المقياس التاسع",
+        desc: "وصف مختصر أو اسم الأستاذ",
+        lectures: []
+      },
+      {
+        name: "المقياس العاشر",
+        desc: "وصف مختصر أو اسم الأستاذ",
+        lectures: []
+      }
+    ];
+    // ====================================================
+
+    const grid = document.getElementById("modulesGrid");
+    const searchInput = document.getElementById("searchInput");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+
+    function renderModules() {
+      const query = searchInput.value.trim().toLowerCase();
+      grid.innerHTML = "";
+
+      const filtered = modules.filter(m =>
+        m.name.toLowerCase().includes(query) || m.desc.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="empty-msg" style="grid-column: 1 / -1;">لا توجد نتائج مطابقة.</p>`;
+        return;
+      }
+
+      filtered.forEach((mod) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.onclick = () => openModal(mod);
+        card.innerHTML = `
+          <div>
+            <span class="card-badge">${mod.lectures.length} محاضرات</span>
+            <h2>${mod.name}</h2>
+            <p>${mod.desc}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(mod) {
+      modalTitle.textContent = mod.name;
+      modalBody.innerHTML = "";
+
+      if (mod.lectures.length === 0) {
+        modalBody.innerHTML = `<p class="empty-msg">لم تُضَف محاضرات لهذا المقياس بعد.</p>`;
+      } else {
+        mod.lectures.forEach(lec => {
+          const item = document.createElement("div");
+          item.className = "lecture-item";
+          item.innerHTML = `
+            <span class="lecture-title">${lec.title}</span>
+            <a href="${lec.url}" target="_blank" rel="noopener" class="lecture-btn">فتح PDF</a>
+          `;
+          modalBody.appendChild(item);
+        });
+      }
+
+      modalOverlay.classList.add("active");
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove("active");
+    }
+
+    function closeModalOnOverlay(e) {
+      if (e.target === modalOverlay) closeModal();
+    }
+
+    renderModules();
+  </script>
+</body>
+</html>
