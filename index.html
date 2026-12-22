@@ -210,10 +210,6 @@
   </div>
 
   <script>
-    // =================================================================
-    // لإضافة محاضرة لأي مقياس، ضعها داخل lectures: [ ... ] بهذا الشكل:
-    // { title: "المحاضرة 01", url: "https://drive.google.com/..." }
-    // =================================================================
     const MODULES = [
       {
         name: "قانون الأعمال",
@@ -223,7 +219,16 @@
       {
         name: "إدارة وتكنولوجيا المعلومات",
         teacher: "د. بوزيان أم كلثوم",
-        lectures: ["المحاضرات", "https://drive.google.com/file/d/PUT_ID_HERE/view"]
+        lectures: [
+          { title: "المحاضرة 1", url: "https://docs.google.com/document/d/184RbirT974LLvYiP92XdEdJlkCF13zev/edit?usp=drivesdk&ouid=105716664713031210928&rtpof=true&sd=true" },
+          { title: "المحاضرة 2", url: "https://docs.google.com/document/d/1RqTPtbGVksR0KBHmPTgWxAXx6fUO6xiw/edit?usp=drivesdk&ouid=105716664713031210928&rtpof=true&sd=true" },
+          { title: "المحاضرة 3", url: "https://docs.google.com/document/d/10cYIdhoBS41YmPvRmxfKZ7ilRKbJwx4R/edit?usp=drivesdk&ouid=105716664713031210928&rtpof=true&sd=true" },
+          { title: "المحاضرة 4", url: "https://docs.google.com/document/d/1o225RZMxFwZYQuG90RKPnJGyfsf2xFpK/edit?usp=drivesdk&ouid=105716664713031210928&rtpof=true&sd=true" },
+          { title: "المحاضرة 5", url: "https://docs.google.com/document/d/1oUd4eaN28r8c8a7ov77DjmXKKGLkPqPj/edit?usp=drivesdk&ouid=105716664713031210928&rtpof=true&sd=true" },
+          { title: "المحاضرة 6", url: "https://docs.google.com/document/d/1lKHOdZhgR_CNldefIWcwKPnKhGdkfoJi/edit?usp=drivesdk&ouid=105716664713031210928&rtpof=true&sd=true" },
+          { title: "المحاضرة 7", url: "https://docs.google.com/document/d/1RbTnEHDKvPvFQ15Re00ItyPix65mQ4LI/edit?usp=drivesdk&ouid=105716664713031210928&rtpof=true&sd=true" },
+          { title: "المحاضرة 8", url: "https://docs.google.com/document/d/1LgVGTL1gicr83L2-FIXRDyiGIno2DlnN/edit?usp=drivesdk&ouid=105716664713031210928&rtpof=true&sd=true" }
+        ]
       },
       {
         name: "إدارة الموارد البشرية",
@@ -320,10 +325,10 @@
           const row = document.createElement("div");
           row.className = "lec-row";
           row.innerHTML = `
-            <span>${lec.title || "محاضرة PDF"}</span>
+            <span>${lec.title || "محاضرة"}</span>
             ${
               url
-                ? `<a class="lec-link" href="${url}" target="_blank" rel="noopener noreferrer">فتح PDF</a>`
+                ? `<a class="lec-link" href="${url}" target="_blank" rel="noopener noreferrer">فتح المحاضرة</a>`
                 : `<span style="color:#64748b;font-size:0.85rem;">أضف رابطاً</span>`
             }
           `;
@@ -343,7 +348,7 @@
     modalBg.addEventListener("click", e => { if (e.target === modalBg) closeModal(); });
 
     copyTemplateBtn.addEventListener("click", async () => {
-      const sample = `{ title: "المحاضرة 01", url: "https://drive.google.com/file/d/PUT_ID_HERE/view" }`;
+      const sample = `{ title: "المحاضرة 1", url: "https://drive.google.com/file/d/PUT_ID_HERE/view" }`;
       try {
         await navigator.clipboard.writeText(sample);
         copyTemplateBtn.textContent = "تم النسخ ✓";
