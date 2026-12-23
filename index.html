@@ -18,13 +18,11 @@
       --border: #e2e8f0;
       --accent: #eff6ff;
       --tg: #0088cc;
-      --ai: #0f766e;
-      --ai-dark: #115e59;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
 
-    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 92px; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 48px; }
 
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
@@ -209,17 +207,6 @@
 
     .btn-outline:hover { background: var(--accent); }
 
-    .btn-ai {
-      background: linear-gradient(135deg, var(--ai-dark), var(--ai));
-      color: #fff;
-      border: none;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
@@ -255,7 +242,7 @@
     .card h2 { font-size: 1.12rem; margin-bottom: 6px; color: var(--text); }
     .card p { font-size: 0.9rem; color: var(--muted); }
 
-    /* نافذة المحاضرات والأستاذ الذكي */
+    /* نافذة المحاضرات */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -272,8 +259,8 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 580px;
-      max-height: 88vh;
+      max-width: 560px;
+      max-height: 86vh;
       border-radius: 16px;
       overflow: hidden;
       display: flex;
@@ -317,82 +304,6 @@
       white-space: nowrap;
     }
 
-    .ai-field, .ai-select {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.94rem;
-      margin-bottom: 10px;
-      background: #fff;
-    }
-
-    .ai-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .preset-chip {
-      background: #f0fdfa;
-      color: var(--ai-dark);
-      border: 1px solid #99f6e4;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .ai-preview {
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.9rem;
-      color: var(--text);
-      margin-bottom: 12px;
-      white-space: pre-wrap;
-    }
-
-    .ai-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .ai-launch {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-      background: linear-gradient(135deg, var(--ai-dark), var(--ai));
-      color: #fff;
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .fab-ai {
-      position: fixed;
-      bottom: 18px;
-      left: 18px;
-      z-index: 950;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--ai-dark), var(--ai));
-      color: #fff;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.94rem;
-      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.35);
-      cursor: pointer;
-    }
-
     .empty { text-align: center; color: var(--muted); padding: 20px 0; }
 
     .error-box {
@@ -425,6 +336,7 @@
       </button>
 
       <div class="header-logos">
+        <!-- في RTL العنصر الأول يظهر على اليمين (شعار الجامعة) -->
         <div class="logo-box" title="جامعة الجلفة">
           <img src="images.png" alt="شعار جامعة الجلفة" onerror="this.parentElement.style.display='none'" />
         </div>
@@ -434,6 +346,7 @@
           <p>تخصص إدارة أعمال — ثالثة ليسانس | جامعة الجلفة</p>
         </div>
 
+        <!-- في RTL العنصر الأخير يظهر على اليسار (شعار الكلية) -->
         <div class="logo-box" title="كلية العلوم الاقتصادية والتجارية وعلوم التسيير">
           <img src="images.jpeg" alt="شعار الكلية" onerror="this.parentElement.style.display='none'" />
         </div>
@@ -441,6 +354,7 @@
     </div>
   </header>
 
+  <!-- نافذة جانبية منبثقة (ثلاث نقاط) -->
   <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
     <aside class="drawer" role="dialog" aria-label="تواصل معنا">
       <div class="drawer-head">
@@ -467,16 +381,12 @@
 
     <div class="toolbar">
       <input type="text" id="searchInput" placeholder="ابحث عن مقياس أو أستاذ..." />
-      <button type="button" class="btn-ai" id="openAiToolbarBtn">الأستاذ الذكي (AI)</button>
       <button type="button" class="btn-outline" id="copyTemplateBtn">نسخ قالب إضافة محاضرة</button>
     </div>
 
     <section class="grid" id="grid"></section>
   </main>
 
-  <button type="button" class="fab-ai" id="openAiFabBtn">✨ اسأل الأستاذ الذكي</button>
-
-  <!-- نافذة المحاضرات -->
   <div class="modal-bg" id="modalBg">
     <div class="modal">
       <div class="modal-head">
@@ -490,42 +400,7 @@
     </div>
   </div>
 
-  <!-- نافذة الأستاذ الذكي (NotebookLM) -->
-  <div class="modal-bg" id="aiModalBg">
-    <div class="modal">
-      <div class="modal-head">
-        <div>
-          <h3>الأستاذ الذكي — إدارة أعمال (L3)</h3>
-          <div class="modal-sub">مرتبط بدفتر NotebookLM الخاص بالمحاضرات والتمارين</div>
-        </div>
-        <button type="button" class="close-x" id="closeAiModalBtn">&times;</button>
-      </div>
-      <div class="modal-body">
-        <select class="ai-select" id="aiModuleSelect">
-          <option value="جميع المقاييس">المقياس: جميع المقاييس</option>
-        </select>
-
-        <div class="ai-presets">
-          <button type="button" class="preset-chip" data-preset="لخّص أهم أفكار هذا المقياس في نقاط مركزة">تلخيص المقياس</button>
-          <button type="button" class="preset-chip" data-preset="اشرح لي هذا الدرس بأسلوب مبسط مع مثال تطبيقي">شرح مع مثال</button>
-          <button type="button" class="preset-chip" data-preset="اقترح أسئلة امتحان شاملة مع عناصر الإجابة">أسئلة امتحان</button>
-        </div>
-
-        <textarea class="ai-field" id="aiQuestionInput" rows="3" placeholder="اكتب سؤالك حول أي مقياس (مثلاً: الفرق بين الميزانية المحاسبية والوظيفية)..."></textarea>
-
-        <div class="ai-preview" id="aiPromptPreview"></div>
-
-        <div class="ai-actions">
-          <button type="button" class="btn-outline" id="copyAiPromptBtn">نسخ السؤال المنسّق</button>
-          <a class="ai-launch" id="aiLaunchLink" href="https://notebook.google.com/notebook/44cc0eed-7fd4-403b-a8f9-b1804c5c66ef" target="_blank" rel="noopener noreferrer">فتح الأستاذ الذكي</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const AI_ASSISTANT_URL = "https://notebook.google.com/notebook/44cc0eed-7fd4-403b-a8f9-b1804c5c66ef";
-
     const MODULES = [
       {
         name: "قانون الأعمال",
@@ -605,24 +480,109 @@
     const copyTemplateBtn = document.getElementById("copyTemplateBtn");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
 
-    const aiModalBg = document.getElementById("aiModalBg");
-    const aiModuleSelect = document.getElementById("aiModuleSelect");
-    const aiQuestionInput = document.getElementById("aiQuestionInput");
-    const aiPromptPreview = document.getElementById("aiPromptPreview");
-    const aiLaunchLink = document.getElementById("aiLaunchLink");
-    const copyAiPromptBtn = document.getElementById("copyAiPromptBtn");
-
-    aiLaunchLink.href = AI_ASSISTANT_URL;
-
-    function populateAiModules() {
-      MODULES.forEach(mod => {
-        const opt = document.createElement("option");
-        opt.value = mod.name;
-        opt.textContent = `المقياس: ${mod.name} (${mod.teacher})`;
-        aiModuleSelect.appendChild(opt);
-      });
+    function openDrawer() {
+      drawerBackdrop.classList.add("open");
+      drawerBackdrop.setAttribute("aria-hidden", "false");
     }
 
-    function updateAiPreview() {
-      const modName = aiModuleSelect.value;
-      const q = aiQuestionInput.value.trim() || "اشر
+    function closeDrawer() {
+      drawerBackdrop.classList.remove("open");
+      drawerBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", e => { if (e.target === drawerBackdrop) closeDrawer(); });
+
+    function safeUrl(url) {
+      if (typeof url !== "string") return "";
+      const trimmed = url.trim();
+      if (trimmed.startsWith("https://") || trimmed.startsWith("http://")) return trimmed;
+      return "";
+    }
+
+    function render() {
+      try {
+        if (!Array.isArray(MODULES)) throw new Error("قائمة المقاييس غير صالحة");
+        const q = searchInput.value.trim().toLowerCase();
+        const items = MODULES.filter(m =>
+          (m.name || "").toLowerCase().includes(q) ||
+          (m.teacher || "").toLowerCase().includes(q)
+        );
+
+        grid.innerHTML = "";
+        if (!items.length) {
+          grid.innerHTML = '<p class="empty" style="grid-column:1/-1">لا توجد مقاييس مطابقة.</p>';
+          return;
+        }
+
+        items.forEach(mod => {
+          const count = Array.isArray(mod.lectures) ? mod.lectures.length : 0;
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <span class="badge">${count} محاضرات</span>
+            <h2>${mod.name || "مقياس بدون اسم"}</h2>
+            <p>${mod.teacher || ""}</p>
+          `;
+          card.addEventListener("click", () => openModal(mod));
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        errorBox.style.display = "block";
+        errorBox.textContent = "حدث خطأ في قراءة المقاييس: " + err.message;
+      }
+    }
+
+    function openModal(mod) {
+      modalTitle.textContent = mod.name || "المقياس";
+      modalTeacher.textContent = mod.teacher || "";
+      modalBody.innerHTML = "";
+
+      const lectures = Array.isArray(mod.lectures) ? mod.lectures : [];
+      if (!lectures.length) {
+        modalBody.innerHTML = '<p class="empty">لا توجد محاضرات مضافة لهذا المقياس حالياً.</p>';
+      } else {
+        lectures.forEach(lec => {
+          const url = safeUrl(lec.url);
+          const isVideo = url.includes("youtube.com") || url.includes("youtu.be");
+          const row = document.createElement("div");
+          row.className = "lec-row";
+          row.innerHTML = `
+            <span>${lec.title || "محاضرة"}</span>
+            ${
+              url
+                ? `<a class="lec-link" href="${url}" target="_blank" rel="noopener noreferrer">${isVideo ? "مشاهدة الفيديو" : "فتح الملف"}</a>`
+                : `<span style="color:#64748b;font-size:0.85rem;">أضف رابطاً</span>`
+            }
+          `;
+          modalBody.appendChild(row);
+        });
+      }
+
+      modalBg.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBg.classList.remove("open");
+    }
+
+    searchInput.addEventListener("input", render);
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    modalBg.addEventListener("click", e => { if (e.target === modalBg) closeModal(); });
+
+    copyTemplateBtn.addEventListener("click", async () => {
+      const sample = `{ title: "المحاضرة 1", url: "https://drive.google.com/file/d/PUT_ID_HERE/view" }`;
+      try {
+        await navigator.clipboard.writeText(sample);
+        copyTemplateBtn.textContent = "تم النسخ ✓";
+        setTimeout(() => (copyTemplateBtn.textContent = "نسخ قالب إضافة محاضرة"), 1500);
+      } catch {
+        alert(sample);
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
