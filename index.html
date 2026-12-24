@@ -18,11 +18,15 @@
       --border: #e2e8f0;
       --accent: #eff6ff;
       --tg: #0088cc;
+      --ai: #0f766e;
+      --ai-dark: #115e59;
+      --ok: #15803d;
+      --warn: #b45309;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
 
-    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 48px; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 96px; }
 
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
@@ -68,12 +72,7 @@
       border-radius: 50%;
     }
 
-    .header-title {
-      text-align: center;
-      flex: 1;
-      min-width: 0;
-    }
-
+    .header-title { text-align: center; flex: 1; min-width: 0; }
     .header-title h1 { font-size: 1.55rem; font-weight: 700; margin-bottom: 2px; }
     .header-title p { font-size: 0.9rem; opacity: 0.95; }
 
@@ -89,13 +88,10 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.16s ease;
     }
 
-    .menu-btn:hover { background: rgba(255, 255, 255, 0.25); }
     .menu-btn svg { width: 22px; height: 22px; fill: currentColor; }
 
-    /* القائمة الجانبية المنسدلة (ثلاث نقاط) */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -108,15 +104,16 @@
     .drawer-backdrop.open { display: flex; }
 
     .drawer {
-      width: 300px;
-      max-width: 86vw;
+      width: 315px;
+      max-width: 88vw;
       height: 100%;
       background: var(--card);
       padding: 20px 18px;
       box-shadow: 8px 0 28px rgba(15, 23, 42, 0.2);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
+      overflow-y: auto;
     }
 
     .drawer-head {
@@ -128,15 +125,33 @@
     }
 
     .drawer-head h2 { font-size: 1.12rem; color: var(--primary-dark); }
+    .drawer-close { background: none; border: none; font-size: 1.7rem; color: var(--muted); cursor: pointer; }
 
-    .drawer-close {
-      background: none;
-      border: none;
-      font-size: 1.7rem;
-      line-height: 1;
+    .drawer-section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
       color: var(--muted);
-      cursor: pointer;
+      margin-top: 4px;
     }
+
+    .drawer-item-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid #bfdbfe;
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .drawer-item-btn:hover { background: #dbeafe; }
 
     .tg-card {
       display: flex;
@@ -148,12 +163,6 @@
       border: 1px solid #bae6fd;
       text-decoration: none;
       color: var(--text);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .tg-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(0, 136, 204, 0.15);
     }
 
     .tg-icon {
@@ -168,7 +177,6 @@
     }
 
     .tg-icon svg { width: 22px; height: 22px; fill: #fff; }
-
     .tg-meta { display: flex; flex-direction: column; }
     .tg-label { font-size: 0.78rem; color: var(--muted); }
     .tg-handle { font-size: 0.95rem; font-weight: 700; color: var(--tg); direction: ltr; text-align: right; }
@@ -207,10 +215,22 @@
 
     .btn-outline:hover { background: var(--accent); }
 
+    .btn-ai {
+      background: linear-gradient(135deg, var(--ai-dark), var(--ai));
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 16px;
+      min-height: 80px;
     }
 
     .card {
@@ -242,7 +262,6 @@
     .card h2 { font-size: 1.12rem; margin-bottom: 6px; color: var(--text); }
     .card p { font-size: 0.9rem; color: var(--muted); }
 
-    /* نافذة المحاضرات */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -251,7 +270,7 @@
       align-items: center;
       justify-content: center;
       padding: 14px;
-      z-index: 999;
+      z-index: 1050;
     }
 
     .modal-bg.open { display: flex; }
@@ -259,8 +278,8 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 560px;
-      max-height: 86vh;
+      max-width: 760px;
+      max-height: 90vh;
       border-radius: 16px;
       overflow: hidden;
       display: flex;
@@ -279,7 +298,6 @@
     .modal-head h3 { font-size: 1.15rem; }
     .modal-sub { font-size: 0.85rem; color: var(--muted); }
     .close-x { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--muted); }
-
     .modal-body { padding: 18px; overflow-y: auto; }
 
     .lec-row {
@@ -304,8 +322,114 @@
       white-space: nowrap;
     }
 
-    .empty { text-align: center; color: var(--muted); padding: 20px 0; }
+    .ai-field, .ai-select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+      background: #fff;
+    }
 
+    .ai-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .preset-chip {
+      background: #f0fdfa;
+      color: var(--ai-dark);
+      border: 1px solid #99f6e4;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ai-preview {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+
+    .ai-note { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+    .ai-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .ai-launch {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--ai-dark), var(--ai));
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* حاسبة المعدل */
+    .gpa-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .gpa-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .gpa-box span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .gpa-box strong { font-size: 1.35rem; color: var(--primary-dark); }
+    .gpa-box strong.pass { color: var(--ok); }
+    .gpa-box strong.fail { color: var(--warn); }
+
+    .gpa-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; }
+    table.gpa-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    table.gpa-table th, table.gpa-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    table.gpa-table th { background: #f1f5f9; color: var(--text); font-weight: 700; white-space: nowrap; }
+    table.gpa-table td:first-child { text-align: right; font-weight: 600; min-width: 145px; }
+
+    .gpa-input {
+      width: 64px;
+      padding: 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+
+    .gpa-toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+
+    .fab-ai {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--ai-dark), var(--ai));
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.35);
+      cursor: pointer;
+    }
+
+    .empty { text-align: center; color: var(--muted); padding: 20px 0; }
     .error-box {
       background: #fef2f2;
       border: 1px solid #fecaca;
@@ -324,10 +448,9 @@
   </style>
 </head>
 <body>
-
   <header>
     <div class="header-inner">
-      <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="القائمة الجانبية" title="تواصل معنا">
+      <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="القائمة الجانبية" title="القائمة الجانبية">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="5" r="2" />
           <circle cx="12" cy="12" r="2" />
@@ -336,17 +459,13 @@
       </button>
 
       <div class="header-logos">
-        <!-- في RTL العنصر الأول يظهر على اليمين (شعار الجامعة) -->
         <div class="logo-box" title="جامعة الجلفة">
           <img src="images.png" alt="شعار جامعة الجلفة" onerror="this.parentElement.style.display='none'" />
         </div>
-
         <div class="header-title">
           <h1>منصة المحاضرات الدراسية</h1>
           <p>تخصص إدارة أعمال — ثالثة ليسانس | جامعة الجلفة</p>
         </div>
-
-        <!-- في RTL العنصر الأخير يظهر على اليسار (شعار الكلية) -->
         <div class="logo-box" title="كلية العلوم الاقتصادية والتجارية وعلوم التسيير">
           <img src="images.jpeg" alt="شعار الكلية" onerror="this.parentElement.style.display='none'" />
         </div>
@@ -354,14 +473,20 @@
     </div>
   </header>
 
-  <!-- نافذة جانبية منبثقة (ثلاث نقاط) -->
   <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
-    <aside class="drawer" role="dialog" aria-label="تواصل معنا">
+    <aside class="drawer" role="dialog" aria-label="القائمة الجانبية">
       <div class="drawer-head">
-        <h2>تواصل معنا</h2>
+        <h2>القائمة الجانبية</h2>
         <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="إغلاق">&times;</button>
       </div>
 
+      <div class="drawer-section-title">أدوات الطالب</div>
+      <button type="button" class="drawer-item-btn" id="openGpaDrawerBtn">
+        <span>🧮 حاسبة المعدل (LMD)</span>
+        <span>←</span>
+      </button>
+
+      <div class="drawer-section-title">تواصل معنا</div>
       <a class="tg-card" href="https://t.me/Bakria_idris" target="_blank" rel="noopener noreferrer">
         <span class="tg-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24">
@@ -378,15 +503,17 @@
 
   <main class="container">
     <div class="error-box" id="errorBox"></div>
-
     <div class="toolbar">
       <input type="text" id="searchInput" placeholder="ابحث عن مقياس أو أستاذ..." />
+      <button type="button" class="btn-ai" id="openAiToolbarBtn">الأستاذ الذكي (AI)</button>
       <button type="button" class="btn-outline" id="copyTemplateBtn">نسخ قالب إضافة محاضرة</button>
     </div>
-
     <section class="grid" id="grid"></section>
   </main>
 
+  <button type="button" class="fab-ai" id="openAiFabBtn">✨ اسأل الأستاذ الذكي</button>
+
+  <!-- نافذة المحاضرات -->
   <div class="modal-bg" id="modalBg">
     <div class="modal">
       <div class="modal-head">
@@ -400,11 +527,96 @@
     </div>
   </div>
 
+  <!-- نافذة الأستاذ الذكي -->
+  <div class="modal-bg" id="aiModalBg">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3>الأستاذ الذكي — إدارة أعمال (L3)</h3>
+          <div class="modal-sub">مرتبط بدفتر NotebookLM الخاص بالمحاضرات والتمارين</div>
+        </div>
+        <button type="button" class="close-x" id="closeAiModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <select class="ai-select" id="aiModuleSelect">
+          <option value="جميع المقاييس">المقياس: جميع المقاييس</option>
+        </select>
+        <div class="ai-presets">
+          <button type="button" class="preset-chip" data-preset="لخّص أهم أفكار هذا المقياس في نقاط مركزة">تلخيص المقياس</button>
+          <button type="button" class="preset-chip" data-preset="اشرح لي هذا الدرس بأسلوب مبسط مع مثال تطبيقي">شرح مع مثال</button>
+          <button type="button" class="preset-chip" data-preset="اقترح أسئلة امتحان شاملة مع عناصر الإجابة">أسئلة امتحان</button>
+        </div>
+        <textarea class="ai-field" id="aiQuestionInput" rows="3" placeholder="اكتب سؤالك حول أي مقياس..."></textarea>
+        <div class="ai-preview" id="aiPromptPreview"></div>
+        <p class="ai-note">انسخ السؤال المنسّق ثم افتح الأستاذ الذكي والصقه داخل الدفتر للحصول على إجابة مبنية على المصادر.</p>
+        <div class="ai-actions">
+          <button type="button" class="btn-outline" id="copyAiPromptBtn">نسخ السؤال المنسّق</button>
+          <a class="ai-launch" id="aiLaunchLink" href="https://notebook.google.com/notebook/44cc0eed-7fd4-403b-a8f9-b1804c5c66ef" target="_blank" rel="noopener noreferrer">فتح الأستاذ الذكي</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة حاسبة المعدل -->
+  <div class="modal-bg" id="gpaModalBg">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3>حاسبة المعدل — إدارة أعمال (L3)</h3>
+          <div class="modal-sub">الأعمال الموجهة × 0.4 | الامتحان (المحاضرة) × 0.6</div>
+        </div>
+        <button type="button" class="close-x" id="closeGpaModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="gpa-summary">
+          <div class="gpa-box">
+            <span>المعدل العام (المعاملات)</span>
+            <strong id="gpaCoeffValue">0.00</strong>
+          </div>
+          <div class="gpa-box">
+            <span>معدل الأرصدة (Credits)</span>
+            <strong id="gpaCreditValue">0.00</strong>
+          </div>
+          <div class="gpa-box">
+            <span>الأرصدة المكتسبة</span>
+            <strong id="gpaEarnedCredits">0 / 0</strong>
+          </div>
+        </div>
+
+        <div class="gpa-table-wrap">
+          <table class="gpa-table">
+            <thead>
+              <tr>
+                <th>المقياس</th>
+                <th>المعامل</th>
+                <th>الرصيد</th>
+                <th>الأعمال الموجهة (×0.4)</th>
+                <th>الامتحان (×0.6)</th>
+                <th>معدل المقياس</th>
+              </tr>
+            </thead>
+            <tbody id="gpaTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="gpa-toolbar">
+          <span class="ai-note" style="margin:0">إذا تركت خانة الأعمال الموجهة فارغة، تُحتسب نقطة الامتحان مباشرة. تُحفظ النقاط تلقائياً على جهازك.</span>
+          <button type="button" class="btn-outline" id="resetGpaBtn">تصفير النقاط</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const AI_ASSISTANT_URL = "https://notebook.google.com/notebook/44cc0eed-7fd4-403b-a8f9-b1804c5c66ef";
+    const GPA_STORAGE_KEY = "djelfa_l3_gestion_gpa_v2";
+
     const MODULES = [
       {
         name: "قانون الأعمال",
         teacher: "د. رحمون شتوح",
+        coeff: 2,
+        credits: 4,
         lectures: [
           { title: "المحاضرة 1", url: "https://drive.google.com/file/d/13khmNThNXTi8xQTAlT-B8mREbyx-aFxm/view?usp=drivesdk" }
         ]
@@ -412,6 +624,8 @@
       {
         name: "إدارة وتكنولوجيا المعلومات",
         teacher: "د. بوزيان أم كلثوم",
+        coeff: 2,
+        credits: 4,
         lectures: [
           { title: "المحاضرة 1", url: "https://docs.google.com/document/d/184RbirT974LLvYiP92XdEdJlkCF13zev/edit?usp=drivesdk&ouid=105716664713031210928&rtpof=true&sd=true" },
           { title: "المحاضرة 2", url: "https://docs.google.com/document/d/1RqTPtbGVksR0KBHmPTgWxAXx6fUO6xiw/edit?usp=drivesdk&ouid=105716664713031210928&rtpof=true&sd=true" },
@@ -426,13 +640,27 @@
       {
         name: "إدارة الموارد البشرية",
         teacher: "أ.د جوال محمد السعيد",
+        coeff: 3,
+        credits: 5,
         lectures: [
-          { title: "محاضرات إدارة الموارد البشرية", url: "https://drive.google.com/file/d/1F0yTX2KXrZmrKKFI9lT9MOQcP66QHRz5/view?usp=drivesdk" }
+          { title: "محاضرة 1", url: "https://drive.google.com/file/d/17L-Kka4VLS9UmmYM0JAZiqnMIsJtDVZq/view?usp=drivesdk" },
+          { title: "محاضرة 2", url: "https://drive.google.com/file/d/1MAFks4BnZIlmVWCe37iLzSEVJeJDISGE/view?usp=drivesdk" },
+          { title: "محاضرة 3", url: "https://drive.google.com/file/d/189tvYWUScjJCuEBIHewMAyjX2bdlbvRL/view?usp=drivesdk" },
+          { title: "محاضرة 4", url: "https://drive.google.com/file/d/1nqltNxxDjIEtDSYhlwPPFUEmn_StnddJ/view?usp=drivesdk" },
+          { title: "محاضرة 5", url: "https://drive.google.com/file/d/1iknevKEJ9SNL2KDbfu49xXPM1fmpjKnS/view?usp=drivesdk" },
+          { title: "محاضرة 6", url: "https://drive.google.com/file/d/1BLTVxLaPA3fMdDojnwJF1rVZjx_BbMGV/view?usp=drivesdk" },
+          { title: "محاضرة 7", url: "https://drive.google.com/file/d/1B3nzTviz2LzdB8T5D5mqqQwYfJLtKgwp/view?usp=drivesdk" },
+          { title: "محاضرة 8", url: "https://drive.google.com/file/d/10q8wrfefEiFLPQZvcd-wx69HcNKvP6KA/view?usp=drivesdk" },
+          { title: "محاضرة 9", url: "https://drive.google.com/file/d/1C7pCiloKYO4Dig_db4JaBljoDS7ARaI6/view?usp=drivesdk" },
+          { title: "محاضرة 10", url: "https://drive.google.com/file/d/1ZDRt3v-RGFQNmxD8DuGqeyDD6gGk4lq8/view?usp=drivesdk" },
+          { title: "محاضرات إدارة الموارد البشرية (ملف إضافي)", url: "https://drive.google.com/file/d/1F0yTX2KXrZmrKKFI9lT9MOQcP66QHRz5/view?usp=drivesdk" }
         ]
       },
       {
         name: "هياكل وتنظيم المؤسسة",
         teacher: "أ.د دروم أحمد",
+        coeff: 2,
+        credits: 4,
         lectures: [
           { title: "محاضرات هياكل وتنظيم المؤسسة", url: "https://drive.google.com/file/d/1QwmSVjDWI4woaYGNXPMyPDQGb4Jvid5R/view?usp=drivesdk" }
         ]
@@ -440,6 +668,8 @@
       {
         name: "إدارة المشاريع",
         teacher: "أ.د مداح لخضر",
+        coeff: 3,
+        credits: 5,
         lectures: [
           { title: "المحاضرة 1", url: "https://drive.google.com/file/d/1hcZiwYUY-Jn1HZqG91-3d5M8ipDZF9Yr/view?usp=drivesdk" },
           { title: "سلسلة تمارين حول المقياس (فيديو)", url: "https://youtu.be/cHOUBH0ycbg?si=d6OoK5Qh-4RywYvU" }
@@ -448,6 +678,8 @@
       {
         name: "إدارة مالية",
         teacher: "د. شنيخر أسماء",
+        coeff: 3,
+        credits: 5,
         lectures: [
           { title: "المحاضرة 1", url: "https://docs.google.com/document/d/1CEt3T4Fpt99_pHP-iPaXt1hc-izfLnv8/edit?usp=drivesdk&ouid=105716664713031210928&rtpof=true&sd=true" },
           { title: "المحاضرة 2", url: "https://drive.google.com/file/d/178WbhQe00wzpuuLTalCMS7APs8Na9yEG/view?usp=drivesdk" },
@@ -458,6 +690,8 @@
       {
         name: "تقنيات الاستقصاء",
         teacher: "د. كيحل عبد الباقي",
+        coeff: 1,
+        credits: 2,
         lectures: [
           { title: "المحاضرة 1", url: "https://drive.google.com/file/d/11UerZKLjq7b2R0LgUkb_NHasMbfdN7BG/view?usp=drivesdk" },
           { title: "المحاضرة 2", url: "https://drive.google.com/file/d/1DVxzlOq7PjnjGcq9QadsaSUb-NUkLfuc/view?usp=drivesdk" }
@@ -466,6 +700,8 @@
       {
         name: "لغة أجنبية",
         teacher: "أ.د جعلاب زهرة",
+        coeff: 1,
+        credits: 1,
         lectures: []
       }
     ];
@@ -479,66 +715,246 @@
     const errorBox = document.getElementById("errorBox");
     const copyTemplateBtn = document.getElementById("copyTemplateBtn");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const aiModalBg = document.getElementById("aiModalBg");
+    const aiModuleSelect = document.getElementById("aiModuleSelect");
+    const aiQuestionInput = document.getElementById("aiQuestionInput");
+    const aiPromptPreview = document.getElementById("aiPromptPreview");
+    const aiLaunchLink = document.getElementById("aiLaunchLink");
+    const copyAiPromptBtn = document.getElementById("copyAiPromptBtn");
 
-    function openDrawer() {
-      drawerBackdrop.classList.add("open");
-      drawerBackdrop.setAttribute("aria-hidden", "false");
+    const gpaModalBg = document.getElementById("gpaModalBg");
+    const gpaTableBody = document.getElementById("gpaTableBody");
+    const gpaCoeffValue = document.getElementById("gpaCoeffValue");
+    const gpaCreditValue = document.getElementById("gpaCreditValue");
+    const gpaEarnedCredits = document.getElementById("gpaEarnedCredits");
+    const resetGpaBtn = document.getElementById("resetGpaBtn");
+
+    aiLaunchLink.href = AI_ASSISTANT_URL;
+
+    function showError(msg) {
+      errorBox.style.display = "block";
+      errorBox.textContent = msg;
     }
 
-    function closeDrawer() {
-      drawerBackdrop.classList.remove("open");
-      drawerBackdrop.setAttribute("aria-hidden", "true");
+    function safeUrl(url) {
+      if (typeof url !== "string") return "";
+      const t = url.trim();
+      return (t.startsWith("https://") || t.startsWith("http://")) ? t : "";
     }
 
+    /* القائمة الجانبية */
+    function openDrawer() { drawerBackdrop.classList.add("open"); drawerBackdrop.setAttribute("aria-hidden", "false"); }
+    function closeDrawer() { drawerBackdrop.classList.remove("open"); drawerBackdrop.setAttribute("aria-hidden", "true"); }
     document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
     document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
     drawerBackdrop.addEventListener("click", e => { if (e.target === drawerBackdrop) closeDrawer(); });
 
-    function safeUrl(url) {
-      if (typeof url !== "string") return "";
-      const trimmed = url.trim();
-      if (trimmed.startsWith("https://") || trimmed.startsWith("http://")) return trimmed;
-      return "";
+    /* حاسبة المعدل: TD * 0.4 + Exam * 0.6 */
+    function defaultGpaState() {
+      return MODULES.map(m => ({ coeff: m.coeff, credits: m.credits, td: "", exam: "" }));
     }
 
+    function loadGpaState() {
+      try {
+        const raw = localStorage.getItem(GPA_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length === MODULES.length) return parsed;
+        }
+      } catch {}
+      return defaultGpaState();
+    }
+
+    let gpaState = loadGpaState();
+
+    function saveGpaState() {
+      try { localStorage.setItem(GPA_STORAGE_KEY, JSON.stringify(gpaState)); } catch {}
+    }
+
+    function clampScore(val) {
+      const n = parseFloat(val);
+      if (val === "" || val === null || val === undefined || Number.isNaN(n)) return null;
+      return Math.min(20, Math.max(0, n));
+    }
+
+    function calculateGpa() {
+      let sumCoeff = 0;
+      let weightedCoeff = 0;
+      let sumCredits = 0;
+      let weightedCredits = 0;
+      let earnedCredits = 0;
+
+      MODULES.forEach((mod, idx) => {
+        const row = gpaState[idx] || { coeff: mod.coeff, credits: mod.credits, td: "", exam: "" };
+        const coeff = Math.max(0, parseFloat(row.coeff) || 0);
+        const credits = Math.max(0, parseFloat(row.credits) || 0);
+        const td = clampScore(row.td);
+        const exam = clampScore(row.exam);
+
+        let modAvg = null;
+        if (td !== null && exam !== null) {
+          modAvg = (td * 0.4) + (exam * 0.6);
+        } else if (exam !== null) {
+          modAvg = exam;
+        } else if (td !== null) {
+          modAvg = td;
+        }
+
+        const modAvgEl = document.getElementById(`gpa-avg-${idx}`);
+        if (modAvgEl) {
+          if (modAvg === null) {
+            modAvgEl.textContent = "—";
+            modAvgEl.style.color = "var(--muted)";
+          } else {
+            modAvgEl.textContent = modAvg.toFixed(2);
+            modAvgEl.style.color = modAvg >= 10 ? "var(--ok)" : "var(--warn)";
+          }
+        }
+
+        sumCoeff += coeff;
+        sumCredits += credits;
+        if (modAvg !== null) {
+          weightedCoeff += modAvg * coeff;
+          weightedCredits += modAvg * credits;
+          if (modAvg >= 10) earnedCredits += credits;
+        }
+      });
+
+      const avgCoeff = sumCoeff > 0 ? weightedCoeff / sumCoeff : 0;
+      const avgCredits = sumCredits > 0 ? weightedCredits / sumCredits : 0;
+
+      gpaCoeffValue.textContent = avgCoeff.toFixed(2);
+      gpaCoeffValue.className = avgCoeff >= 10 ? "pass" : "fail";
+
+      gpaCreditValue.textContent = avgCredits.toFixed(2);
+      gpaCreditValue.className = avgCredits >= 10 ? "pass" : "fail";
+
+      gpaEarnedCredits.textContent = `${earnedCredits} / ${sumCredits}`;
+    }
+
+    function renderGpaTable() {
+      gpaTableBody.innerHTML = "";
+      MODULES.forEach((mod, idx) => {
+        const rowState = gpaState[idx] || { coeff: mod.coeff, credits: mod.credits, td: "", exam: "" };
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${mod.name}</td>
+          <td><input class="gpa-input" type="number" min="1" max="10" step="1" data-idx="${idx}" data-field="coeff" value="${rowState.coeff}" /></td>
+          <td><input class="gpa-input" type="number" min="1" max="15" step="1" data-idx="${idx}" data-field="credits" value="${rowState.credits}" /></td>
+          <td><input class="gpa-input" type="number" min="0" max="20" step="0.25" placeholder="TD" data-idx="${idx}" data-field="td" value="${rowState.td}" /></td>
+          <td><input class="gpa-input" type="number" min="0" max="20" step="0.25" placeholder="Exam" data-idx="${idx}" data-field="exam" value="${rowState.exam}" /></td>
+          <td id="gpa-avg-${idx}" style="font-weight:700">—</td>
+        `;
+        gpaTableBody.appendChild(tr);
+      });
+
+      gpaTableBody.querySelectorAll("input").forEach(inp => {
+        inp.addEventListener("input", e => {
+          const idx = Number(e.target.dataset.idx);
+          const field = e.target.dataset.field;
+          gpaState[idx][field] = e.target.value;
+          saveGpaState();
+          calculateGpa();
+        });
+      });
+
+      calculateGpa();
+    }
+
+    function openGpaModal() {
+      closeDrawer();
+      renderGpaTable();
+      gpaModalBg.classList.add("open");
+    }
+
+    function closeGpaModal() { gpaModalBg.classList.remove("open"); }
+    document.getElementById("openGpaDrawerBtn").addEventListener("click", openGpaModal);
+    document.getElementById("closeGpaModalBtn").addEventListener("click", closeGpaModal);
+    gpaModalBg.addEventListener("click", e => { if (e.target === gpaModalBg) closeGpaModal(); });
+
+    resetGpaBtn.addEventListener("click", () => {
+      gpaState = defaultGpaState();
+      saveGpaState();
+      renderGpaTable();
+    });
+
+    /* الأستاذ الذكي */
+    function populateAiModules() {
+      MODULES.forEach(mod => {
+        const opt = document.createElement("option");
+        opt.value = mod.name;
+        opt.textContent = `المقياس: ${mod.name} (${mod.teacher})`;
+        aiModuleSelect.appendChild(opt);
+      });
+    }
+
+    function updateAiPreview() {
+      const q = aiQuestionInput.value.trim() || "اشرح لي أهم المفاهيم والتمارين في هذا المقياس.";
+      aiPromptPreview.textContent =
+        `بصفتك أستاذاً جامعياً لتخصص إدارة أعمال (سنة ثالثة ليسانس - جامعة الجلفة)، أجب عن السؤال التالي بدقة اعتماداً على المحاضرات:\n` +
+        `• المقياس: ${aiModuleSelect.value}\n• السؤال: ${q}`;
+    }
+
+    function openAiModal(defaultModuleName = "") {
+      if (defaultModuleName) aiModuleSelect.value = defaultModuleName;
+      updateAiPreview();
+      aiModalBg.classList.add("open");
+    }
+
+    function closeAiModal() { aiModalBg.classList.remove("open"); }
+
+    document.getElementById("openAiToolbarBtn").addEventListener("click", () => openAiModal());
+    document.getElementById("openAiFabBtn").addEventListener("click", () => openAiModal());
+    document.getElementById("closeAiModalBtn").addEventListener("click", closeAiModal);
+    aiModalBg.addEventListener("click", e => { if (e.target === aiModalBg) closeAiModal(); });
+    aiModuleSelect.addEventListener("change", updateAiPreview);
+    aiQuestionInput.addEventListener("input", updateAiPreview);
+
+    document.querySelectorAll(".preset-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        aiQuestionInput.value = chip.dataset.preset;
+        updateAiPreview();
+      });
+    });
+
+    copyAiPromptBtn.addEventListener("click", async () => {
+      const text = aiPromptPreview.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyAiPromptBtn.textContent = "تم النسخ ✓";
+        setTimeout(() => (copyAiPromptBtn.textContent = "نسخ السؤال المنسّق"), 1500);
+      } catch { alert(text); }
+    });
+
+    /* عرض المقاييس */
     function render() {
       try {
-        if (!Array.isArray(MODULES)) throw new Error("قائمة المقاييس غير صالحة");
-        const q = searchInput.value.trim().toLowerCase();
+        const q = (searchInput.value || "").trim().toLowerCase();
         const items = MODULES.filter(m =>
-          (m.name || "").toLowerCase().includes(q) ||
-          (m.teacher || "").toLowerCase().includes(q)
+          (m.name || "").toLowerCase().includes(q) || (m.teacher || "").toLowerCase().includes(q)
         );
-
         grid.innerHTML = "";
         if (!items.length) {
           grid.innerHTML = '<p class="empty" style="grid-column:1/-1">لا توجد مقاييس مطابقة.</p>';
           return;
         }
-
         items.forEach(mod => {
           const count = Array.isArray(mod.lectures) ? mod.lectures.length : 0;
           const card = document.createElement("div");
           card.className = "card";
-          card.innerHTML = `
-            <span class="badge">${count} محاضرات</span>
-            <h2>${mod.name || "مقياس بدون اسم"}</h2>
-            <p>${mod.teacher || ""}</p>
-          `;
+          card.innerHTML = `<span class="badge">${count} محاضرات</span><h2>${mod.name}</h2><p>${mod.teacher}</p>`;
           card.addEventListener("click", () => openModal(mod));
           grid.appendChild(card);
         });
       } catch (err) {
-        errorBox.style.display = "block";
-        errorBox.textContent = "حدث خطأ في قراءة المقاييس: " + err.message;
+        showError("تعذر عرض المقاييس: " + err.message);
       }
     }
 
     function openModal(mod) {
-      modalTitle.textContent = mod.name || "المقياس";
-      modalTeacher.textContent = mod.teacher || "";
+      modalTitle.textContent = mod.name;
+      modalTeacher.textContent = mod.teacher;
       modalBody.innerHTML = "";
-
       const lectures = Array.isArray(mod.lectures) ? mod.lectures : [];
       if (!lectures.length) {
         modalBody.innerHTML = '<p class="empty">لا توجد محاضرات مضافة لهذا المقياس حالياً.</p>';
@@ -548,24 +964,22 @@
           const isVideo = url.includes("youtube.com") || url.includes("youtu.be");
           const row = document.createElement("div");
           row.className = "lec-row";
-          row.innerHTML = `
-            <span>${lec.title || "محاضرة"}</span>
-            ${
-              url
-                ? `<a class="lec-link" href="${url}" target="_blank" rel="noopener noreferrer">${isVideo ? "مشاهدة الفيديو" : "فتح الملف"}</a>`
-                : `<span style="color:#64748b;font-size:0.85rem;">أضف رابطاً</span>`
-            }
-          `;
+          row.innerHTML = `<span>${lec.title}</span>${url ? `<a class="lec-link" href="${url}" target="_blank" rel="noopener noreferrer">${isVideo ? "مشاهدة الفيديو" : "فتح الملف"}</a>` : ''}`;
           modalBody.appendChild(row);
         });
       }
-
+      const aiBtn = document.createElement("button");
+      aiBtn.type = "button";
+      aiBtn.className = "btn-ai";
+      aiBtn.style.width = "100%";
+      aiBtn.style.marginTop = "8px";
+      aiBtn.textContent = `✨ اسأل الأستاذ الذكي عن ${mod.name}`;
+      aiBtn.addEventListener("click", () => { closeModal(); openAiModal(mod.name); });
+      modalBody.appendChild(aiBtn);
       modalBg.classList.add("open");
     }
 
-    function closeModal() {
-      modalBg.classList.remove("open");
-    }
+    function closeModal() { modalBg.classList.remove("open"); }
 
     searchInput.addEventListener("input", render);
     document.getElementById("closeModalBtn").addEventListener("click", closeModal);
@@ -577,11 +991,13 @@
         await navigator.clipboard.writeText(sample);
         copyTemplateBtn.textContent = "تم النسخ ✓";
         setTimeout(() => (copyTemplateBtn.textContent = "نسخ قالب إضافة محاضرة"), 1500);
-      } catch {
-        alert(sample);
-      }
+      } catch { alert(sample); }
     });
 
+    window.addEventListener("error", e => showError("خطأ في الصفحة: " + e.message));
+
+    populateAiModules();
+    updateAiPreview();
     render();
   </script>
 </body>
