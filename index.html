@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منصة المحاضرات الدراسية | إدارة أعمال - ثالثة ليسانس</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1e3a8a" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -368,7 +370,6 @@
       font-size: 0.92rem;
     }
 
-    /* حاسبة المعدل */
     .gpa-summary {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -742,14 +743,12 @@
       return (t.startsWith("https://") || t.startsWith("http://")) ? t : "";
     }
 
-    /* القائمة الجانبية */
     function openDrawer() { drawerBackdrop.classList.add("open"); drawerBackdrop.setAttribute("aria-hidden", "false"); }
     function closeDrawer() { drawerBackdrop.classList.remove("open"); drawerBackdrop.setAttribute("aria-hidden", "true"); }
     document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
     document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
     drawerBackdrop.addEventListener("click", e => { if (e.target === drawerBackdrop) closeDrawer(); });
 
-    /* حاسبة المعدل: TD * 0.4 + Exam * 0.6 */
     function defaultGpaState() {
       return MODULES.map(m => ({ coeff: m.coeff, credits: m.credits, td: "", exam: "" }));
     }
@@ -878,7 +877,6 @@
       renderGpaTable();
     });
 
-    /* الأستاذ الذكي */
     function populateAiModules() {
       MODULES.forEach(mod => {
         const opt = document.createElement("option");
@@ -926,7 +924,6 @@
       } catch { alert(text); }
     });
 
-    /* عرض المقاييس */
     function render() {
       try {
         const q = (searchInput.value || "").trim().toLowerCase();
@@ -995,6 +992,12 @@
     });
 
     window.addEventListener("error", e => showError("خطأ في الصفحة: " + e.message));
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
 
     populateAiModules();
     updateAiPreview();
