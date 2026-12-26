@@ -5,36 +5,194 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منصة المحاضرات الدراسية | إدارة أعمال - ثالثة ليسانس</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="theme-color" content="#0f172a" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f4f7fb;
       --card: #ffffff;
-      --primary: #1d4ed8;
+      --navy: #0f172a;
+      --primary: #2563eb;
       --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --accent: #eff6ff;
       --tg: #0088cc;
-      --ai: #0f766e;
-      --ai-dark: #115e59;
-      --ok: #15803d;
-      --warn: #b45309;
+      --ai: #0d9488;
+      --ai-dark: #0f766e;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
 
-    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 118px; }
+    body {
+      background:
+        radial-gradient(circle at 10% 0%, rgba(37, 99, 235, 0.06), transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(13, 148, 136, 0.05), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 112px;
+      min-height: 100vh;
+    }
 
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    /* ==================== شاشة الدخول الاحترافية ==================== */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(145deg, #0b1120 0%, #172554 52%, #1d4ed8 100%);
       color: #fff;
-      padding: 18px 16px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .splash-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-card {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 32px 26px;
+      max-width: 390px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      animation: splashFloat 0.7s ease-out;
+    }
+
+    @keyframes splashFloat {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .splash-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .splash-logo-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 4px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .splash-logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .splash-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #e0f2fe;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .splash-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.2px;
+    }
+
+    .splash-sub {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+    }
+
+    .splash-progress {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .splash-progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #2dd4bf);
+      animation: loadBar 1.35s ease forwards;
+    }
+
+    @keyframes loadBar {
+      to { width: 100%; }
+    }
+
+    .splash-enter-btn {
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      padding: 10px 26px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease;
+    }
+
+    .splash-enter-btn:hover { transform: scale(1.03); }
+
+    /* ==================== الترويسة العلوية ==================== */
+    header {
+      background: linear-gradient(135deg, #0b1120 0%, #1e3a8a 58%, #2563eb 100%);
+      color: #fff;
+      padding: 20px 16px 34px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.22), transparent 70%);
+      top: -90px;
+      left: -60px;
+      pointer-events: none;
     }
 
     .header-inner {
@@ -44,6 +202,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      position: relative;
+      z-index: 1;
     }
 
     .header-logos {
@@ -55,15 +215,15 @@
     }
 
     .logo-box {
-      width: 66px;
-      height: 66px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       background: #fff;
       padding: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
       flex-shrink: 0;
     }
 
@@ -75,14 +235,14 @@
     }
 
     .header-title { text-align: center; flex: 1; min-width: 0; }
-    .header-title h1 { font-size: 1.55rem; font-weight: 700; margin-bottom: 2px; }
-    .header-title p { font-size: 0.9rem; opacity: 0.95; }
+    .header-title h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 2px; }
+    .header-title p { font-size: 0.88rem; color: #dbeafe; }
 
     .menu-btn {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
       display: flex;
@@ -90,14 +250,54 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      backdrop-filter: blur(8px);
+      transition: background 0.15s ease;
     }
 
+    .menu-btn:hover { background: rgba(255, 255, 255, 0.24); }
     .menu-btn svg { width: 22px; height: 22px; fill: currentColor; }
 
+    /* ==================== شريط الإحصائيات السريع ==================== */
+    .stats-bar {
+      max-width: 1120px;
+      margin: -22px auto 18px;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.25;
+    }
+
+    .stat-pill span {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ==================== القائمة الجانبية ==================== */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
       display: none;
       justify-content: flex-start;
       z-index: 1000;
@@ -106,12 +306,12 @@
     .drawer-backdrop.open { display: flex; }
 
     .drawer {
-      width: 315px;
+      width: 320px;
       max-width: 88vw;
       height: 100%;
       background: var(--card);
-      padding: 20px 18px;
-      box-shadow: 8px 0 28px rgba(15, 23, 42, 0.2);
+      padding: 22px 18px;
+      box-shadow: 12px 0 36px rgba(15, 23, 42, 0.25);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -122,18 +322,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 12px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
-    .drawer-head h2 { font-size: 1.12rem; color: var(--primary-dark); }
-    .drawer-close { background: none; border: none; font-size: 1.7rem; color: var(--muted); cursor: pointer; }
+    .drawer-head h2 { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
+    .drawer-close { background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 10px; font-size: 1.4rem; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
     .drawer-section-title {
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 800;
       color: var(--muted);
       margin-top: 4px;
+      letter-spacing: 0.2px;
     }
 
     .drawer-item-btn {
@@ -142,18 +343,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 13px 14px;
-      border-radius: 12px;
+      padding: 13px 15px;
+      border-radius: 14px;
       border: 1px solid #bfdbfe;
-      background: var(--accent);
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
       color: var(--primary-dark);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       cursor: pointer;
       text-align: right;
+      transition: transform 0.15s ease;
     }
 
-    .drawer-item-btn:hover { background: #dbeafe; }
+    .drawer-item-btn:hover { transform: translateX(-2px); }
 
     .drawer-install-btn {
       width: 100%;
@@ -161,23 +363,24 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 13px 14px;
-      border-radius: 12px;
+      padding: 13px 15px;
+      border-radius: 14px;
       border: 1px solid #99f6e4;
-      background: #f0fdfa;
+      background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
       color: var(--ai-dark);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       cursor: pointer;
       text-align: right;
+      transition: transform 0.15s ease;
     }
 
-    .drawer-install-btn:hover { background: #ccfbf1; }
+    .drawer-install-btn:hover { transform: translateX(-2px); }
 
     .drawer-hint {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.5;
       margin-top: -6px;
     }
 
@@ -186,18 +389,21 @@
       align-items: center;
       gap: 12px;
       padding: 13px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: #f0f9ff;
       border: 1px solid #bae6fd;
       text-decoration: none;
       color: var(--text);
+      transition: transform 0.15s ease;
     }
+
+    .tg-card:hover { transform: translateX(-2px); }
 
     .tg-icon {
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: var(--tg);
+      background: linear-gradient(135deg, #0088cc, #38bdf8);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -206,57 +412,86 @@
 
     .tg-icon svg { width: 22px; height: 22px; fill: #fff; }
     .tg-meta { display: flex; flex-direction: column; }
-    .tg-label { font-size: 0.78rem; color: var(--muted); }
-    .tg-handle { font-size: 0.95rem; font-weight: 700; color: var(--tg); direction: ltr; text-align: right; }
+    .tg-label { font-size: 0.76rem; color: var(--muted); }
+    .tg-handle { font-size: 0.95rem; font-weight: 800; color: var(--tg); direction: ltr; text-align: right; }
 
-    .container { max-width: 1120px; margin: 22px auto 0; padding: 0 14px; }
+    /* ==================== المحتوى وشريط الأدوات ==================== */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
 
     .toolbar {
       display: flex;
       gap: 10px;
       margin-bottom: 20px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
-    .toolbar input {
+    .search-wrap {
       flex: 1 1 260px;
-      padding: 13px 16px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 0.98rem;
-      background: #fff;
-      outline: none;
+      position: relative;
     }
 
-    .toolbar input:focus { border-color: var(--primary); }
+    .search-wrap input {
+      width: 100%;
+      padding: 13px 16px 13px 40px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 0.95rem;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 1rem;
+      pointer-events: none;
+    }
 
     .btn-outline {
       background: #fff;
-      color: var(--primary);
-      border: 1px solid var(--primary);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
       padding: 12px 16px;
-      border-radius: 12px;
+      border-radius: 14px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
-    .btn-outline:hover { background: var(--accent); }
+    .btn-outline:hover { background: var(--primary-soft); transform: translateY(-1px); }
 
     .btn-ai {
       background: linear-gradient(135deg, var(--ai-dark), var(--ai));
       color: #fff;
       border: none;
-      padding: 12px 16px;
-      border-radius: 12px;
+      padding: 12px 18px;
+      border-radius: 14px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
+      box-shadow: 0 8px 18px rgba(13, 148, 136, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
+    .btn-ai:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(13, 148, 136, 0.36); }
+
+    /* ==================== شبكة بطاقات المقاييس ==================== */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
       gap: 16px;
       min-height: 80px;
     }
@@ -264,36 +499,63 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 18px 18px 16px;
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), #38bdf8);
     }
 
     .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.07);
-      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #93c5fd;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
     }
 
     .badge {
       display: inline-block;
-      background: var(--accent);
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 10px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.77rem;
+      font-weight: 800;
+      padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
     }
 
-    .card h2 { font-size: 1.12rem; margin-bottom: 6px; color: var(--text); }
-    .card p { font-size: 0.9rem; color: var(--muted); }
+    .card-arrow {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
 
+    .card h2 { font-size: 1.12rem; font-weight: 800; margin-bottom: 5px; color: var(--navy); }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* ==================== النوافذ المنبثقة ==================== */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.62);
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -306,69 +568,84 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 760px;
+      max-width: 780px;
       max-height: 90vh;
-      border-radius: 16px;
+      border-radius: 20px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      animation: modalPop 0.2s ease-out;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     .modal-head {
-      padding: 16px 18px;
+      padding: 16px 20px;
       background: #f8fafc;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
-    .modal-head h3 { font-size: 1.15rem; }
-    .modal-sub { font-size: 0.85rem; color: var(--muted); }
-    .close-x { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--muted); }
-    .modal-body { padding: 18px; overflow-y: auto; }
+    .modal-head h3 { font-size: 1.15rem; font-weight: 800; color: var(--navy); }
+    .modal-sub { font-size: 0.83rem; color: var(--muted); }
+    .close-x { background: #e2e8f0; border: none; width: 34px; height: 34px; border-radius: 10px; font-size: 1.4rem; cursor: pointer; color: #334155; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .modal-body { padding: 18px 20px; overflow-y: auto; }
 
     .lec-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 12px;
+      gap: 12px;
+      padding: 12px 14px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       margin-bottom: 10px;
+      background: #fff;
+      transition: border-color 0.15s ease;
     }
 
+    .lec-row:hover { border-color: #93c5fd; }
+
     .lec-link {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
       text-decoration: none;
-      padding: 6px 13px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
       font-weight: 700;
       white-space: nowrap;
     }
 
     .ai-field, .ai-select {
       width: 100%;
-      padding: 11px 13px;
+      padding: 12px 14px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.94rem;
       margin-bottom: 10px;
       background: #fff;
+      outline: none;
     }
+
+    .ai-field:focus, .ai-select:focus { border-color: var(--ai); }
 
     .ai-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .preset-chip {
       background: #f0fdfa;
       color: var(--ai-dark);
       border: 1px solid #99f6e4;
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -376,13 +653,13 @@
       background: #f8fafc;
       border: 1px dashed #cbd5e1;
       border-radius: 12px;
-      padding: 12px;
+      padding: 12px 14px;
       font-size: 0.9rem;
       margin-bottom: 12px;
       white-space: pre-wrap;
     }
 
-    .ai-note { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+    .ai-note { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
     .ai-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .ai-launch {
       flex: 1;
@@ -390,12 +667,13 @@
       text-decoration: none;
       background: linear-gradient(135deg, var(--ai-dark), var(--ai));
       color: #fff;
-      padding: 11px 14px;
-      border-radius: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
       font-weight: 700;
       font-size: 0.92rem;
     }
 
+    /* ==================== حاسبة المعدل ==================== */
     .gpa-summary {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -404,55 +682,59 @@
     }
 
     .gpa-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: linear-gradient(180deg, #f8fafc, #eff6ff);
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
       padding: 12px;
       text-align: center;
     }
 
-    .gpa-box span { display: block; font-size: 0.78rem; color: var(--muted); }
-    .gpa-box strong { font-size: 1.35rem; color: var(--primary-dark); }
+    .gpa-box span { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .gpa-box strong { font-size: 1.4rem; font-weight: 800; color: var(--primary-dark); }
     .gpa-box strong.pass { color: var(--ok); }
     .gpa-box strong.fail { color: var(--warn); }
 
-    .gpa-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; }
+    .gpa-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; }
     table.gpa-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     table.gpa-table th, table.gpa-table td {
-      padding: 8px 6px;
+      padding: 9px 6px;
       border-bottom: 1px solid var(--border);
       text-align: center;
     }
-    table.gpa-table th { background: #f1f5f9; color: var(--text); font-weight: 700; white-space: nowrap; }
-    table.gpa-table td:first-child { text-align: right; font-weight: 600; min-width: 145px; }
+    table.gpa-table th { background: #f1f5f9; color: var(--navy); font-weight: 700; white-space: nowrap; }
+    table.gpa-table td:first-child { text-align: right; font-weight: 700; min-width: 145px; }
 
     .gpa-input {
       width: 64px;
       padding: 6px;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 9px;
       text-align: center;
       font-size: 0.84rem;
+      outline: none;
     }
+
+    .gpa-input:focus { border-color: var(--primary); }
 
     .gpa-toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
 
+    /* ==================== الزر العائم للأستاذ الذكي ==================== */
     .fab-ai {
       position: fixed;
-      bottom: 18px;
-      left: 18px;
+      bottom: 16px;
+      left: 16px;
       z-index: 950;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: linear-gradient(135deg, var(--ai-dark), var(--ai));
       color: #fff;
       border: none;
-      padding: 10px 15px;
+      padding: 11px 16px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 0.88rem;
-      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.35);
+      box-shadow: 0 12px 26px rgba(13, 148, 136, 0.38);
       cursor: pointer;
     }
 
@@ -468,15 +750,40 @@
     }
 
     @media (max-width: 640px) {
-      .logo-box { width: 52px; height: 52px; }
-      .header-title h1 { font-size: 1.22rem; }
-      .header-title p { font-size: 0.78rem; }
+      header { padding: 16px 12px 30px; }
+      .logo-box { width: 50px; height: 50px; }
+      .header-title h1 { font-size: 1.18rem; }
+      .header-title p { font-size: 0.76rem; }
+      .stats-bar { gap: 8px; margin-top: -20px; }
+      .stat-pill { padding: 10px 6px; border-radius: 14px; }
+      .stat-pill strong { font-size: 1rem; }
+      .stat-pill span { font-size: 0.7rem; }
       .toolbar .btn-ai,
-      .toolbar .btn-outline { flex: 1 1 100%; text-align: center; }
+      .toolbar .btn-outline { flex: 1 1 calc(50% - 5px); padding: 11px 10px; font-size: 0.84rem; text-align: center; }
     }
   </style>
 </head>
 <body>
+  <!-- شاشة الدخول الاحترافية -->
+  <div class="splash-screen" id="splashScreen" role="dialog" aria-label="شاشة الترحيب">
+    <div class="splash-card">
+      <div class="splash-logos">
+        <div class="splash-logo-ring">
+          <img src="images.png" alt="شعار جامعة الجلفة" onerror="this.parentElement.style.display='none'" />
+        </div>
+        <div class="splash-logo-ring">
+          <img src="images.jpeg" alt="شعار الكلية" onerror="this.parentElement.style.display='none'" />
+        </div>
+      </div>
+      <span class="splash-badge">جامعة زيان عاشور — الجلفة</span>
+      <h2 class="splash-title">منصة المحاضرات الدراسية</h2>
+      <p class="splash-sub">تخصص إدارة أعمال — ثالثة ليسانس (L3)</p>
+      <div class="splash-progress"><div class="splash-progress-bar"></div></div>
+      <button type="button" class="splash-enter-btn" id="enterAppBtn">دخول إلى المنصة ←</button>
+    </div>
+  </div>
+
+  <!-- الترويسة -->
   <header>
     <div class="header-inner">
       <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="القائمة الجانبية" title="القائمة الجانبية">
@@ -502,6 +809,23 @@
     </div>
   </header>
 
+  <!-- شريط الإحصائيات السريع -->
+  <section class="stats-bar" aria-label="إحصائيات المنصة">
+    <div class="stat-pill">
+      <strong id="statModules">8</strong>
+      <span>مقاييس دراسية</span>
+    </div>
+    <div class="stat-pill">
+      <strong id="statLectures">0</strong>
+      <span>محاضرة وملف</span>
+    </div>
+    <div class="stat-pill">
+      <strong>LMD</strong>
+      <span>حاسبة المعدل</span>
+    </div>
+  </section>
+
+  <!-- القائمة الجانبية -->
   <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
     <aside class="drawer" role="dialog" aria-label="القائمة الجانبية">
       <div class="drawer-head">
@@ -537,17 +861,21 @@
     </aside>
   </div>
 
+  <!-- المحتوى الرئيسي -->
   <main class="container">
     <div class="error-box" id="errorBox"></div>
     <div class="toolbar">
-      <input type="text" id="searchInput" placeholder="ابحث عن مقياس أو أستاذ..." />
-      <button type="button" class="btn-ai" id="openAiToolbarBtn">الأستاذ الذكي (AI)</button>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="ابحث عن مقياس أو أستاذ..." />
+        <span class="search-icon" aria-hidden="true">⌕</span>
+      </div>
+      <button type="button" class="btn-ai" id="openAiToolbarBtn">✨ الأستاذ الذكي (AI)</button>
       <button type="button" class="btn-outline" id="copyTemplateBtn">نسخ قالب إضافة محاضرة</button>
     </div>
     <section class="grid" id="grid"></section>
   </main>
 
-  <button type="button" class="fab-ai" id="openAiFabBtn">✨ اسأل الأستاذ الذكي</button>
+  <button type="button" class="fab-ai" id="openAiFabBtn">✨ الأستاذ الذكي</button>
 
   <!-- نافذة المحاضرات -->
   <div class="modal-bg" id="modalBg">
@@ -742,6 +1070,18 @@
       }
     ];
 
+    /* إغلاق شاشة الدخول */
+    const splashScreen = document.getElementById("splashScreen");
+    const enterAppBtn = document.getElementById("enterAppBtn");
+    function hideSplash() { splashScreen.classList.add("hide"); }
+    enterAppBtn.addEventListener("click", hideSplash);
+    window.addEventListener("load", () => setTimeout(hideSplash, 1450));
+
+    /* إحصائيات المنصة */
+    document.getElementById("statModules").textContent = MODULES.length;
+    const totalLectures = MODULES.reduce((acc, m) => acc + (Array.isArray(m.lectures) ? m.lectures.length : 0), 0);
+    document.getElementById("statLectures").textContent = totalLectures;
+
     const grid = document.getElementById("grid");
     const searchInput = document.getElementById("searchInput");
     const modalBg = document.getElementById("modalBg");
@@ -825,6 +1165,7 @@
       installStatusText.textContent = "تم تثبيت المنصة على الشاشة الرئيسية.";
     });
 
+    /* حاسبة المعدل */
     function defaultGpaState() {
       return MODULES.map(m => ({ coeff: m.coeff, credits: m.credits, td: "", exam: "" }));
     }
@@ -853,11 +1194,7 @@
     }
 
     function calculateGpa() {
-      let sumCoeff = 0;
-      let weightedCoeff = 0;
-      let sumCredits = 0;
-      let weightedCredits = 0;
-      let earnedCredits = 0;
+      let sumCoeff = 0, weightedCoeff = 0, sumCredits = 0, weightedCredits = 0, earnedCredits = 0;
 
       MODULES.forEach((mod, idx) => {
         const row = gpaState[idx] || { coeff: mod.coeff, credits: mod.credits, td: "", exam: "" };
@@ -867,13 +1204,9 @@
         const exam = clampScore(row.exam);
 
         let modAvg = null;
-        if (td !== null && exam !== null) {
-          modAvg = (td * 0.4) + (exam * 0.6);
-        } else if (exam !== null) {
-          modAvg = exam;
-        } else if (td !== null) {
-          modAvg = td;
-        }
+        if (td !== null && exam !== null) modAvg = (td * 0.4) + (exam * 0.6);
+        else if (exam !== null) modAvg = exam;
+        else if (td !== null) modAvg = td;
 
         const modAvgEl = document.getElementById(`gpa-avg-${idx}`);
         if (modAvgEl) {
@@ -900,10 +1233,8 @@
 
       gpaCoeffValue.textContent = avgCoeff.toFixed(2);
       gpaCoeffValue.className = avgCoeff >= 10 ? "pass" : "fail";
-
       gpaCreditValue.textContent = avgCredits.toFixed(2);
       gpaCreditValue.className = avgCredits >= 10 ? "pass" : "fail";
-
       gpaEarnedCredits.textContent = `${earnedCredits} / ${sumCredits}`;
     }
 
@@ -918,7 +1249,7 @@
           <td><input class="gpa-input" type="number" min="1" max="15" step="1" data-idx="${idx}" data-field="credits" value="${rowState.credits}" /></td>
           <td><input class="gpa-input" type="number" min="0" max="20" step="0.25" placeholder="TD" data-idx="${idx}" data-field="td" value="${rowState.td}" /></td>
           <td><input class="gpa-input" type="number" min="0" max="20" step="0.25" placeholder="Exam" data-idx="${idx}" data-field="exam" value="${rowState.exam}" /></td>
-          <td id="gpa-avg-${idx}" style="font-weight:700">—</td>
+          <td id="gpa-avg-${idx}" style="font-weight:800">—</td>
         `;
         gpaTableBody.appendChild(tr);
       });
@@ -936,12 +1267,7 @@
       calculateGpa();
     }
 
-    function openGpaModal() {
-      closeDrawer();
-      renderGpaTable();
-      gpaModalBg.classList.add("open");
-    }
-
+    function openGpaModal() { closeDrawer(); renderGpaTable(); gpaModalBg.classList.add("open"); }
     function closeGpaModal() { gpaModalBg.classList.remove("open"); }
     document.getElementById("openGpaDrawerBtn").addEventListener("click", openGpaModal);
     document.getElementById("closeGpaModalBtn").addEventListener("click", closeGpaModal);
@@ -953,6 +1279,7 @@
       renderGpaTable();
     });
 
+    /* الأستاذ الذكي */
     function populateAiModules() {
       MODULES.forEach(mod => {
         const opt = document.createElement("option");
@@ -976,7 +1303,6 @@
     }
 
     function closeAiModal() { aiModalBg.classList.remove("open"); }
-
     document.getElementById("openAiToolbarBtn").addEventListener("click", () => openAiModal());
     document.getElementById("openAiFabBtn").addEventListener("click", () => openAiModal());
     document.getElementById("closeAiModalBtn").addEventListener("click", closeAiModal);
@@ -1000,6 +1326,7 @@
       } catch { alert(text); }
     });
 
+    /* عرض المقاييس */
     function render() {
       try {
         const q = (searchInput.value || "").trim().toLowerCase();
@@ -1015,7 +1342,14 @@
           const count = Array.isArray(mod.lectures) ? mod.lectures.length : 0;
           const card = document.createElement("div");
           card.className = "card";
-          card.innerHTML = `<span class="badge">${count} محاضرات</span><h2>${mod.name}</h2><p>${mod.teacher}</p>`;
+          card.innerHTML = `
+            <div class="card-top">
+              <span class="badge">${count} ملفات</span>
+              <span class="card-arrow">فتح ←</span>
+            </div>
+            <h2>${mod.name}</h2>
+            <p>${mod.teacher}</p>
+          `;
           card.addEventListener("click", () => openModal(mod));
           grid.appendChild(card);
         });
